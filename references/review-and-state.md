@@ -1,35 +1,33 @@
-# 审核与项目恢复
+# Review and Project Resumption
 
-## 版本与许可范围
+## Versioned approval
 
-把项目设为 planned → plan_approved → images_generated → assets_approved → prompts_ready。这是输出进度，不是工具权限或后台任务。
+Track output progress as `planned → plan_approved → images_generated → assets_approved → prompts_ready`. These stages do not grant tool access or indicate a background job.
 
-默认只对当前可审阅方案请求一次批准，批准后制作图片。用户说“直接按脚本生成全部”视为对该范围明确授权，记下原话与版本，做完自检后继续。用户仅要提示词时直接交付；不因未批准图片而阻塞文字工作。
+Default to one request for approval of the current plan before generating images. An explicit request to generate the whole approved scope can bypass that pause; record the wording and version, then perform internal checks. Deliver text-only prompts without waiting for image approval.
 
-- “方案没问题”：批准展示的具体版本和范围。
-- “先生成场景”：只批准场景图片，人物和服装仍待定。
-- “继续/好”：只有直接回应明确展示的审核请求时才继承其范围；否则根据上下文定位，不把含糊回应当新增付费API授权。
-- “直接生成”：尊重用户指定范围；只略过对应审核停点，仍做内部质量检查。
-- 拒绝/修改后：更新版本，批准只对依赖变更失效。例如改裙款影响裙素材、涉及它的故事板与视频；不使其他公园镜失效。
+- “The plan looks good” approves the displayed version and scope.
+- “Generate the location first” approves the location only.
+- “Continue” or “okay” inherits a scope only when directly answering a clear review request. An ambiguous reply is not authorization to use a paid API.
+- “Generate directly” skips only the relevant review stop and does not waive quality checks.
+- When a revision is requested, update the version and invalidate approvals only for changed dependencies. Changing a dress affects its asset, storyboard panels, and shots, not unrelated scenes.
 
-每次暂停须展示完整具体审核结果，说明“本skill默认在图片生成前审核”，不是未经解释的工具故障。用户显式已批准时不要再停问。资产生成不等于视频API已授权；除非用户另要求生成视频，否则只交提示词。
+At a review stop, show the complete package and explain that approval normally precedes image generation. Do not stop again once the user has approved that version. Image approval is not video API authorization.
 
-## 内部审核：交付前修正
+## Internal review checklist
 
-1. 情节/台词是否来自当前脚本，场景名称和全片区间是否对应。
-2. 导演节奏是否有变化、运动是否有目的，表演是否可拍，是否被多运动挤压。
-3. 时间是否连续、没有间隙/重叠且精确相加；15秒/30秒是片段，不改全片时长。
-4. 台词能否在窗口内自然说完；说话者和在场者、画外声是否正确。
-5. 资产数量是否精简，已有身份/产品是否复用，人物与服装是否分开。
-6. 场景参考是否允许机位变化，同时保留物理布局；轴线与视线是否合理。
-7. 道具是否有来源和去向、朝向、数量、开合；衣架、滴管、手机和镜像是否有可行方案。
-8. 故事板与视频是否为同版本同镜号，是否误把动作为静态残影。
-9. 批准范围、生成结果、失败项与文件版本是否可追溯。
+1. Current story, exact dialogue, scene names, and global times match.
+2. Pacing varies for a reason; actions and camera movements are achievable in the available window.
+3. Timing is contiguous and sums exactly. Segment limits do not shorten the whole film.
+4. Dialogue fits naturally, with the correct speaker, presence, and off-screen treatment.
+5. Asset list is lean; reuse approved identities and products; separate identity and wardrobe.
+6. Location references preserve layout without freezing camera angles. Check axis and sightlines.
+7. Critical props have a source, destination, orientation, count, and state; mirrors and contact are physically plausible.
+8. Storyboard and video prompts match the current version and shot IDs; motion is not drawn as ghosting.
+9. Approvals, outcomes, failures, and file versions are traceable.
 
-## 恢复与交付
+## Resume and deliver
 
-在项目持久目录保存 project.json、分镜表、资产表、完整提示词和定稿文件。存储的批准证据用用户原话/时间和scope，不放密钥。继续时先读取最新项目，不盲查所有历史；仍可用最新用户纠正覆盖项目。
+Save the manifest, shot list, asset list, complete prompts, and approved files in persistent project storage. Record approval wording or timestamp and scope, not credentials. Resume from the latest project version, then apply newer user corrections.
 
-变更项目状态只代表记录，不冒称图像/视频已生成。路径和工具结果须真实；没有图像生成工具时交付已完成文字方案并明确缺少生成能力，不能改用SVG假装AI资产。
-
-默认一次制作整个批准范围；长批次按可管理小批次执行并持续进度沟通。失败项修复，无法完成就保存已通过成果与失败清单；不能声称100%通过。
+A manifest stage alone is not proof of generation. If the host lacks image generation, deliver the completed text and explain the limitation rather than substituting SVGs and calling them generated images. Work through approved batches without unnecessary pauses. Preserve passing results and record unresolved failures.

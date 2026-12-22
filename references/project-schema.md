@@ -1,23 +1,23 @@
-# project.json数据约定
+# Project Manifest: project.json
 
-使用UTF-8 JSON，校验脚本仅用Python标准库。按具体项目增补字段，不放认证信息。
+Use UTF-8 JSON. The validator uses the Python standard library. Add project-specific fields as needed without including credentials.
 
-必需字段：
-- project_id、version：非空项目名和版本，建议v1/v2。
-- mode：review / direct / prompts_only。
-- stage：planned / plan_approved / images_generated / assets_approved / prompts_ready。
-- source：来源名称、version及实际输入依据。
-- approvals：数组，每项含scope（plan/images/assets/prompts）、version、evidence（用户确认原话/时间）。可以增加asset_ids/segment_ids限制范围，不能把局部批准升级为全项目。
-- assets：数组，含id、type（character/clothing/scene/prop/product/continuity_frame/style）、status（existing/missing/candidate/approved/generated/failed）、name。所有图像生成项加prompt与生成结果路径；衣服关联角色用owner。
-- segments：数组，每项含id、title、scene_id、global_start、duration、references与shots。
-- references：每项index从1递增，asset_id真实存在，role说明职责；首帧另设first_frame_asset_id，不默认为图1。
-- shots：每项id、start、end、characters（人物asset_id）、action、camera、end_state。可加dialogue（speaker人物asset_id、text、offscreen布尔值）、props_before/props_after和cut_reason。
+## Fields
 
-所有时间用秒数，片段局部从0开始。多个片段默认在全片上连续；有意留空段在项目声明allow_global_gaps=true。镜号在全项目唯一，通常S02-A-01；完整视频提示词可在该片段显示镜头1，表格同时保留唯一ID。
+- `project_id`, `version`: nonempty strings. Versions such as `v1` and `v2` work well.
+- `mode`: `review`, `direct`, or `prompts_only`.
+- `stage`: `planned`, `plan_approved`, `images_generated`, `assets_approved`, or `prompts_ready`.
+- `source`: source name, required `version`, and actual input provenance.
+- `approvals`: entries with `scope` (`plan`, `images`, `assets`, `prompts`), `version`, and `evidence` (user wording or timestamp). Use optional `asset_ids` or `segment_ids` to document narrower approval.
+- `assets`: entries with `id`, `type` (`character`, `clothing`, `scene`, `prop`, `product`, `continuity_frame`, `style`), `status` (`existing`, `missing`, `candidate`, `approved`, `generated`, `failed`), and `name`. For image generation, keep the prompt and any output path or Library ID. Use `owner` to associate wardrobe with a character asset.
+- `segments`: entries with `id`, `title`, `scene_id`, `global_start`, `duration`, `references`, and `shots`.
+- `references`: entries with sequential `index` starting at 1, an existing `asset_id`, and a descriptive `role`. Use the separate `first_frame_asset_id` for a continuity frame instead of assuming it is Image 1.
+- `shots`: entries with `id`, `start`, `end`, `characters` (character asset IDs), `action`, `camera`, and `end_state`. Optional fields include `dialogue` (character ID as `speaker`, `text`, and optional boolean `offscreen`), `props_before`, `props_after`, and `cut_reason`.
 
-验证命令：
+All times are in seconds. Local segment time starts at zero. Segments are contiguous on the master timeline unless `allow_global_gaps` is set to `true`. Shot IDs are project-wide, for example `S02-A-01`, even if a clip prompt labels it “Shot 1.”
+
 ```bash
 python scripts/validate_project.py /absolute/path/project.json
 ```
 
-返回0表示结构检查通过，1表示错误，2表示无法解析输入。它不校验医学内容、画面质量、人格一致性或真实的生成许可；审核证据必须由当前会话核对。输出WARN是待人工判断的对白时长或高密度动作，并非禁止执行。
+Exit code 0 means structural validation passed, 1 means a validation error, and 2 means the input could not be read or parsed. Warnings require human judgment, for example about dialogue timing. Validation does not establish medical accuracy, visual quality, character consistency, or actual authorization; check those in the current project.

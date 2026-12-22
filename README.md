@@ -1,37 +1,39 @@
-# AI 导演 Skill · direct-ai-film
+# Direct AI Film
 
-将剧本、广告脚本和故事片段整理为具有导演节奏的分镜、纯线稿故事板、资产提示词和完整视频提示词。
+Turn scripts, ad briefs, and story excerpts into director's treatments, shot lists, black-and-white line-art storyboards, standalone asset prompts, and ready-to-use video prompts.
 
-## 支持的工作方式
+## What you can do
 
-- 从脚本开始：分析剧情、精简资产、设计分镜，审核后生成图片。
-- 制作中单独调用：只写某一场的视频提示词、补场景或服装提示词、修改运镜、续接前段、修复道具连续性。
-- 已有人物和产品时复用，不重复创造；人物身份与服装参考分开。
-- 环境参考确定空间与材料，不固定视频机位；按动作和情绪安排快慢节奏。
+- Start from a script: break down the story, consolidate assets, and design shots. Generate images after the plan is approved.
+- Use one step on its own: write a video prompt for one scene, add a location or wardrobe reference, revise camera work, continue a clip, or fix prop continuity.
+- Reuse existing characters and products. Keep character identity and wardrobe references separate.
+- Use location references for layout and materials without copying the reference camera angle. Vary the pace according to action and emotion.
 
-## 使用
+## Install and use
 
-下载本仓库，将整个文件夹命名为 `direct-ai-film`，放入你的智能体支持的 skills 目录。支持 SKILL.md 的智能体从 [SKILL.md](SKILL.md) 开始读取。其他智能体也可以直接读取该文件，并按需读取 references 内的说明。图片生成需要宿主提供图像工具；视频提示词可独立使用，本技能不自带视频模型或商业API。
+Download or clone the repository. Put the entire `direct-ai-film` folder in your agent's supported skills directory. Agents that support skills should start at [SKILL.md](SKILL.md). Other agents can read that file directly and load the relevant references as needed.
 
-示例：
+Image generation requires an image tool provided by the host. You can use the video prompts independently. This skill does not include a video model or access to a commercial API.
 
-> 根据这份剧本做导演分镜，先给我审核，不生成图片。
+### Try these prompts
 
-> 只给第3场的完整视频提示词和输入清单，30秒，人物与服装分开输入。
+> Turn this script into a director's shot list. Show me the plan first and don't generate images yet.
 
-> 这段运镜太平，保留剧情，重新安排快慢节奏与动作接切。
+> Give me the complete video prompt and ordered input list for Scene 3 only. Make it 30 seconds and use separate character and wardrobe references.
 
-> 根据上一段末帧续接，保持人物服装、场景与道具状态连续。
+> The camera work feels flat. Keep the story and vary the pacing and cuts on action.
 
-## 文件
+> Continue from the previous clip's last frame. Preserve wardrobe, location, and prop state.
 
-- `SKILL.md`：技能入口与工作流程。
-- `references/`：导演方法、模板、连续性、审核和项目结构。
-- `scripts/validate_project.py`：项目结构校验，运行 `python scripts/validate_project.py /path/to/project.json`。
-- `agents/openai.yaml`、`assets/icon.svg`：支持相应宿主时使用的展示信息。
+## Repository layout
 
-默认中文提示词、9:16真人实拍资产和视频、白底黑色纯线稿审核故事板。实际时长、画幅和输出风格遵从用户指令；具体模型限制按实际入口确认。
+- [SKILL.md](SKILL.md): skill entry point and workflow.
+- [references/](references/): direction, output templates, continuity, approvals, and project structure.
+- [scripts/validate_project.py](scripts/validate_project.py): project structure validation. Run `python scripts/validate_project.py /path/to/project.json`.
+- [agents/openai.yaml](agents/openai.yaml) and [assets/icon.svg](assets/icon.svg): display metadata and icon for compatible hosts.
 
-## 方法参考
+Prompts default to English. Keep scripted dialogue in its original language and wording unless the user requests a translation or rewrite. The default format is 9:16 with photorealistic assets and video; review storyboards use black outlines on white. User instructions override these defaults. Check model limits in the actual interface before planning generation.
 
-参考 [lengyi Seedance 提示词设计方法](https://github.com/woyin2024/lengyi-seedance2.5-prompt/blob/main/README.zh.md) 的资产先行和多镜头表达思路；本技能包含独立编写的导演参考、审核流程、资产分离规则及校验脚本。
+## Method reference
+
+The asset-first and multi-shot approach was informed by the [lengyi Seedance prompting method](https://github.com/woyin2024/lengyi-seedance2.5-prompt). The direction references, review gates, asset separation rules, and validation script are independently written.

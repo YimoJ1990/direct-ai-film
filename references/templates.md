@@ -1,67 +1,56 @@
-# 输出模板与生成规范
+# Deliverable Templates
 
-## 1. 审核包
+## 1. Review package
 
-先说明本段名称、全片时间与实际生成次数；附脚本来源版本及重要假设。
+Open with the segment name, global time range, planned generation count, source version, and important assumptions. Explain the emotional arc, primary viewpoint, information reveals, pacing, and edit transitions.
 
-导演方案只写对用户有价值的选择：状态曲线、主要视角、信息揭示、节奏骨架、剪辑衔接。再给完整表：
-
-| 镜号 | 段内/全片时间 | 景别与机位 | 运动/焦点 | 画面动作起止 | 在场人物 | 道具起止 | 台词与说话者 | 切镜依据 |
+| Shot ID | Local and global time | Framing and angle | Movement and focus | Start and end of action | Cast | Prop states | Dialogue and speaker | Reason for cut |
 |---|---|---|---|---|---|---|---|---|
 
-资产表：
-
-| 资产ID | 名称/职责 | 已有/缺失/复用 | 对应镜头 | 需生成数量 | 完整提示词 |
+| Asset ID | Name and role | Existing, missing, or reused | Shots | Quantity to generate | Complete prompt |
 |---|---|---|---|---|---|
 
-一地点一基础环境；晨/夜光可为同环境版本，真正布局变化才新建环境。相同基础衣服加开衫记录为加层，不强制重做全套。道具仅对特写、跨镜连续或产品身份敏感者单列，其余随场景出现。
+Use one base environment per location. Morning and night can be variants unless the layout changes. A cardigan can be a layer rather than a new outfit. List a prop separately only when it matters in close-up, across cuts, or for product identity.
 
-输出每个生成片段完整故事板提示词与视频提示词草案，不只给总纲。末尾列2–4项实际未定问题；全部已明朗时只请审核此版本。单次上传很长剧本时先交全片索引与资产合并表，再按段给提示词，明确已交付和剩余，持续完成授权范围。
+Provide complete storyboard and video prompt drafts per segment. List two to four real open decisions, or just ask for review if nothing is unresolved. For a long script, first provide the master index and consolidated assets, then complete each segment within the approved scope and distinguish what is delivered from what remains.
 
-## 2. 独立资产图提示词
+## 2. Standalone asset image prompts
 
-每条包含：具体对象/场所、款式和材料、必要构图、比例、光线、输出风格、禁止混入的身份/文字。避免“详见前文”的省略写法，保证单条可复制。
+Each prompt must stand alone: identify the object or location, design and materials, framing, proportions, light, output style, and exclusions for identity or text. Avoid references such as “see above.”
 
-人物缺失才生成：参考既有设定的年龄、身份外观与发型，正面/微侧、自然中性表情，均匀柔光、简洁背景，真实身体比例。只生成批准的角色，不用已有角色替代新角色。
+- **Character:** Generate only missing approved characters. Specify age, identifying features, hairstyle, front or slight three-quarter angle, neutral expression, even soft light, plain background, and realistic proportions.
+- **Wardrobe:** Specify top, bottom, shoes, and approved accessories. Use product flat-lay photography on light gray, with realistic seams, texture, and folds. Include every listed piece. No people, bodies, mannequins, invented accessories, lettering, logos, or montage. Save each outfit separately.
+- **Location:** Describe the layout, furniture, materials, time, and lighting. Show usable space at eye height with natural medium-wide perspective and room to act. No people, shadows of people, faces in reflections, readable signs, or watermarks. Borrow only layout from a storyboard, not its lines, borders, or characters.
+- **Prop:** Specify one item, structure, scale, materials, required front or side view, and clean background. Reuse official product references; do not redesign the packaging.
 
-服装示例格式：一套[明确上衣、下装、鞋及批准配件]，真实缝线、布纹与自然褶皱，商品平铺摄影，浅灰纯色背景，所有指定物件完整入画。无人、无人体、无假人；不添加帽子、包或首饰，除非列表指定；无字无品牌，不做分格。每套独立文件。
+## 3. Black-and-white line-art storyboard
 
-环境示例格式：[明确地点、实际布局与家具、材质和时间光线]，可用空间全貌，人眼高度中广角、自然透视、人物行动区有足够空间，无人、无人影、无镜内人脸、无可读招牌、水印。用参考故事板时只继承空间关系，不继承线稿、边框或人物。
+Use the approved shot count and split across pages when needed. Keep reading order and protect each panel's actual video aspect ratio. Do not force a six-panel layout or stretch characters. Keep labels outside panel borders where possible. Check every panel after generation; correct labels with a layout tool instead of regenerating the page.
 
-道具：明确单件、结构、正/侧角、比例与材料，干净背景；已有官方产品直接复用，只为使用场景做构图，不重新发明包装。
+**Prompt template:** Create a black-and-white line-art storyboard for [scene name and global range]. Use [actual count] panels in left-to-right, top-to-bottom order. Each panel is [video aspect ratio]; choose a page aspect ratio that fits. White background, thin black outlines, white interiors for hair and clothing, no gray, shading, black fills, hatching, sketch texture, or color. Reference Image 1 only for [identity role] and Image 2 only for [wardrobe role]; specify all other inputs explicitly. No speech balloons or fine product and screen text. Show one clear instant per panel, not motion trails. Close-ups retain crown, chin, and shoulders. Full-body panels retain head and feet. Make hand, object, and contact geometry clear without compressing bodies.
 
-## 3. 黑白纯线稿故事板
+For each panel specify shot ID, local and global time, framing, angle, people present, visible instant, prop state, background position, and exact external label. If an intermediate action was cut, show its before and after states only. A line-art storyboard is a framing plan, not the default style of final footage.
 
-按批准镜头数生成一张或合理拆页；每页保持顺序，不强制六宫格。每格维持实际视频比例，完整框线；整页根据数量扩展，不拉伸人物。文字标注尽量位于框外。生成后逐格检查；标注有误可用排版工具按确定数据补齐，不让图像模型反复改整页。
+## 4. Complete video prompt
 
-完整提示词结构：
+Put settings and inputs in upload order before one complete prompt block. Number references without overlap and rewrite the mapping if inputs change.
 
-生成[场景名称与全片区间]的黑白纯线稿故事板，共[实际数量]格，自然分行阅读，从左到右、从上到下，每格[视频比例]，整页另用适合排版的比例。纯白底、细黑轮廓线，头发和衣服内部留白，无灰阶、阴影、黑块、排线、素描质感或彩色。图1仅参考[人物职责]；图2仅参考[服装职责]；其他输入按实际编号写明。无对白气泡，不生成屏幕或产品细字。每格一个最清楚的动作瞬间，运镜不画成残影。近景保留完整头顶、下巴、双肩，全身不裁头脚；动作格清楚展示手、道具与接触位置，人体不压缩。
+```text
+Subjects: [character and key object names].
+Characters: Image 1 defines [identity] only; Image 3 defines [identity] only. Do not inherit wardrobe.
+Wardrobe: Image 2 defines what [character] wears; Image 4 defines what [character] wears. Do not inherit the reference model's identity.
+Location: Image 5 defines [materials, decor, layout] only. Use the specified camera angles and keep the physical space, light direction, and object states consistent.
+Props or product: Image 6 defines [structure, count, and open/closed state].
+Continuity: [first-frame position, input number if applicable, prior ending state and next action; omit if unused].
+Music: Do not generate background music. Generate only the specified sound effects.
+Sound: [no dialogue or narration, or specify speaker, language, exact line, vocal quality, and on/off-screen or post-production role].
+Specs: [aspect ratio, segment duration, style, subtitle and watermark requirements].
+Shot 1 | 0.0–… s | [location, scale, position, main camera movement and speed, action progression, composition, end state].
+Shot 2 | …–… s | [full shot instructions, ending exactly at segment duration].
+```
 
-依次逐格写：镜号、局部时间、全片时间、景别、机位、在场者、具体动作瞬间、道具状态、背景位置，以及框外标注的精确内容。将被省略的脆弱动作按切镜前后状态分别画，不能画成不存在的“连续取衣”镜。
+Replace placeholders and remove unused inputs. When correcting one item, reissue the full prompt unless the user wants only the replacement line. Name the speaker and preserve the original line; other characters listen rather than moving their lips. Off-screen dialogue does not require a visible character to speak. Composite fine text, captions, and ingredient graphics in post; preserve the supplied brand reference without inventing lettering.
 
-故事板是构图规划，不默认成片也是线稿。用户要求真人成片时，最终资产为写实；用户明确要线稿/动画成片时覆盖。
+## 5. Files and handoff
 
-## 4. 完整视频提示词
-
-每段先给设置和输入表，正文一整块。角色图、服装图、环境图、道具图和衔接帧明确列出，编号不可冲突。参考图变化后全文重排。
-
-主体：[角色与关键物件短名]。
-人物：图1仅锁定[身份]；图3仅锁定[身份]。不继承原服装。
-服装：图2锁定[角色]穿着，图4锁定[角色]穿着；不继承素材模特身份。
-场景：图5仅参考[装修、材料、布局]，不锁定拍摄角度或构图，各镜可按指定机位变化。保持同一世界空间、光向与物件状态。
-道具/产品：图6锁定[结构、数量、开合]。
-衔接：[如实际存在，写首帧位置、参考图号、末态到新动作；没有就删去]。
-音乐：不要生成任何背景音乐，只生成对应音效。
-声音：[无对白无旁白，或精确说话者/语言/原句、音色规则；说明画外对白与后期旁白]。
-规格：[画幅、片段秒数、写实/动画风格、禁止字幕水印等]。
-镜头1 ｜ 0.0–…s ｜ [地点、景别、位置、主运动速度方向、动作递进、必要动态、构图、终态]。
-镜头2 ｜ …–…s ｜ [完整内容，直到末镜恰好结束]。
-
-以上为结构说明，实际交付必须把所有括号替换成内容，删去未用输入，不能把模板本身当成品。用户只改一项也默认重发完整提示词，除非用户明确只要替换句。
-
-对白鏡注明某人说原句，其余人倾听，禁止双方抢口型。画外对白不要求画面内其他人张嘴。产品标签细字/字幕/成分图形后期合成；保留指定品牌图主体，不生成新品牌文字。
-
-## 5. 下载与状态交付
-
-遵循环境保存规则，采用明确名称与资产ID。图片文件夹可用人物、服装、环境、道具、故事板五类；一资产一图，故事板另放。用户要求批量下载时打包定稿图、素材索引、完整提示词与审批版本，不含失败候选/密钥。每个请求项须标明已交付、待审核、失败或缺输入，不将部分完成说成全量完成。
+Use clear names and asset IDs. Separate character, wardrobe, location, prop, and storyboard files. Package approved images, asset index, complete prompts, and approval version only if requested. Exclude failed candidates and credentials. Mark each item delivered, awaiting review, failed, or missing input.

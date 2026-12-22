@@ -1,37 +1,37 @@
-# 导演决策：让镜头表达人物状态
+# Direction: Make Each Shot Express a Change
 
-## 先排情绪和信息，再选摄影机
+## Decide what changes before choosing the camera
 
-把每段写成“可见起点 → 触发 → 行为变化 → 可见终点”。区分观众已知道的信息和人物此时才知道的信息。景别、焦点、空间距离和停顿是表达工具，不是装饰。
+Describe each beat as **visible starting state → trigger → change in behavior → visible end state**. Distinguish what the audience already knows from what the character is just discovering. Use framing, focus, distance, and pauses to communicate those differences.
 
-| 需要表达 | 表演与空间 | 可用手法 | 收束与限制 |
+| Intent | Performance and space | Camera and edit options | Restraint |
 |---|---|---|---|
-| 焦虑、急于控制 | 握紧、重复动作、呼吸变重、肩臂僵硬 | 中景贴近跟随、克制手持、逐步收紧构图，少量动作细节插入 | 不拍成高速运动广告；用停顿或稳定镜头形成对比 |
-| 犹豫、自我审视 | 抬手停住、垂眼后再对视 | 镜框/门框包围，视线引导切镜，慢推到变化发生处 | 不让每镜都推；面部表演比大运镜重要 |
-| 秘密、发现 | 前后距离、遮挡、目光与目标分离 | 限定视角、前景遮挡、观察式长焦、中远景转反应 | 先让观众看清揭示，不混入错误角色 |
-| 疲惫、孤立 | 动作失去力度，人与空旷空间距离扩大 | 高位斜俯拍、负空间、跟拍逐渐停稳、拉开 | 不夸张崩溃、不自动添加哭泣 |
-| 克制的恢复 | 手放松、呼吸平稳、节奏减慢 | 连续动作、稳定长镜、自然侧光，结尾留呼吸 | 不突然大笑或变成年轻活力广告 |
-| 对话建立信任 | 眼神接触、自然小手势、听者反馈 | 双人建立空间→同侧过肩→说话者近景→双人收束 | 口型镜以一位说话者为主，反应不必每句都切 |
-| 产品自然融入 | 人与产品真实比例，拿放有来去 | 一次动作近景、反射滑动、焦点从物到人 | 不把连续两个同质产品慢推当节奏，勿使品牌改变 |
+| Anxiety or control | Tight grip, repeated movements, heavier breathing, stiff shoulders | Close medium follow, restrained handheld, gradually tighter framing, brief inserts | Contrast tension with a still shot or a pause. Do not make it look like a high-speed sports ad. |
+| Hesitation or self-reflection | A hand stops mid-gesture; eyes drop, then meet another gaze | Frame within a door or mirror, cut on an eyeline, push in slowly at the turning point | Prioritize the performance over a large move. |
+| Secrecy or discovery | Separate a gaze from its target; use distance or partial obstruction | Restricted perspective, foreground occlusion, observational telephoto, wider view followed by a reaction | Let the audience register the reveal before moving on. |
+| Fatigue or isolation | Movements lose force; space opens up around the character | High oblique angle, negative space, follow that settles, pull back | Do not invent tears or an exaggerated breakdown. |
+| Quiet recovery | Grip relaxes, breathing steadies, pace slows | Continuous action, steady longer take, natural side light, room to breathe at the end | Avoid an abrupt grin or a sudden high-energy tone. |
+| Trust through dialogue | Eye contact, small natural gestures, a responsive listener | Establish in a two-shot, use same-side over-the-shoulders, then a speaker close-up and a closing two-shot | Favor one visible speaker per lip-sync shot; not every line needs a reaction cut. |
+| Product in use | True scale; the product has a clear place before and after handling | One insert of a purposeful action, moving reflections, focus shift from product to person | Avoid two nearly identical push-ins and preserve the brand. |
 
-## 动作与运动预算
+## Budget movement and action
 
-- 2–3秒：一个清楚动作或信息点，一种简单运动。
-- 4–6秒：最多两三个有顺序、能完成的动作；摄影机一种主运动，可有简单起止。
-- 6秒以上：允许摄影机分阶段，但避免一镜按键→下机→转身→远走→大环绕同时发生。
-- 复杂道具操作和长对白优先增加时间；不能靠提示词强迫现实动作缩进不可能时长。
-- 不固定“30秒必须N镜”。写字、停跑、拿瓶等节拍可以用动作接切拆开；镜头数量服从信息与生成可行性。
-- 每次切镜须有视角、信息、时间、空间或情绪理由。没有新信息的重复动作合并。
-- 不为满足“环境动态”虚构灯光闪烁。呼吸、衣料变化、真实微风与焦点转移已能让画面有时间感。
+- **2–3 seconds:** one clear action or piece of information, with one simple camera movement.
+- **4–6 seconds:** at most two or three achievable sequential actions and one main camera move with a simple start or finish.
+- **Over 6 seconds:** phased movement is possible, but avoid packing a button press, stepping down, turning, walking away, and a large orbit into one shot.
+- Allow extra time for detailed interaction or long dialogue. A prompt cannot compress real-world actions into an impossible window.
+- Do not prescribe a fixed shot count. Split writing, stopping, or picking up an object with a cut on action when useful.
+- Give each cut a reason: point of view, new information, time, space, or emotion. Merge redundant actions.
+- Do not invent flickering lights to make a location feel alive. Breathing, fabric movement, a realistic breeze, or a focus shift can do that.
 
-## 节奏设计
+## Shape the rhythm
 
-用“紧—停—松”或其他剧情需要的节奏曲线。用短细节镜强调压力后，以较长中景/空间镜接住。停顿应落在动作完成、视线改变或一句话落下后，不在每镜结尾机械停一秒。
+Build pressure, pause, and release where the story calls for it. Follow short detail shots with a longer medium or wider shot when the moment needs room. Pause after a completed action, shift in gaze, or significant line, not automatically at the end of every shot.
 
-优先在每段的一个关键时刻安排一种明确导演处理，不把所有词库塞进一镜。允许以静止机位、让演员穿过画面或将焦点转到未动早餐表达状态。禁用无理由360度环绕、极速甩镜、穿墙镜头和每镜慢动作。
+Choose one clear directing device for each key moment. A locked camera, a character crossing the frame, or a focus pull to an untouched breakfast can carry the beat. Avoid gratuitous 360-degree orbits, whip pans, wall-penetrating moves, and blanket slow motion.
 
-对白按实际录音或朗读估时。英文约120–160词/分钟仅作初步估算；角色的成熟、疲惫、停顿和长成分名需要额外余量。时间不足时调整镜头或分段，保留已确认台词，不私自删改。不同语言分别估时，不用中文字数推断英语时长。
+Time dialogue against a recording or read-through. For English, 120–160 words per minute is only an initial estimate. Leave room for pauses, character delivery, and long ingredient names. If a line is too long, adjust the shot or segment rather than silently editing approved dialogue. Estimate each language independently.
 
-## 设计例：衣架变形的浴室镜头
+## Example: Cut around an unreliable hanger action
 
-门合上，外部光带收窄→镜中视线抬起→视线移向衣裙→短道具镜确认裙子→省略取衣过程，切到已双手拿裙子→裙摆停稳，抬眼。空衣架保留原挂钩位置，后半段接放低和折叠。必须将“实际取衣过程被省略”标入分镜，不在故事板画出不存在的动作。
+The door closes and the strip of light narrows. The character raises her eyes in the mirror, then looks toward the dress. An insert establishes the dress. Cut straight to her holding it with both hands, then let the hem settle before she looks up. Keep the empty hanger on its original hook. Continue with lowering and folding the dress. Mark the removal as intentionally omitted, and do not draw a taking-down action that is not in the shot list.
